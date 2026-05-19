@@ -5,7 +5,7 @@ import 'package:todo_clean/controllers/task_controller.dart';
 class TaskForm extends StatefulWidget {
   const TaskForm({
     super.key,
-  }); // Removi o onSubbited pois o Provider cuida disso
+  });
 
   @override
   State<TaskForm> createState() => _TaskFormState();
@@ -19,7 +19,7 @@ class _TaskFormState extends State<TaskForm> {
     final title = titleController.text;
     final description = descripController.text;
 
-    // 1. Validação
+    //Validação
     if (title.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -30,15 +30,15 @@ class _TaskFormState extends State<TaskForm> {
       return;
     }
 
-    // 2. Chama o Provider (Lógica centralizada)
+    // Chama o Provider 
     context.read<TaskProvider>().addTask(title, description);
 
-    // 3. Feedback visual
+    // Feedback visual
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Tarefa adicionada com sucesso!'), backgroundColor: Color.fromARGB(255, 77, 89, 122),),
     );
 
-    // 4. Limpeza
+    //Limpeza
     titleController.clear();
     descripController.clear();
     FocusScope.of(context).unfocus();
@@ -83,7 +83,7 @@ class _TaskFormState extends State<TaskForm> {
                   onPressed: () {
                     _submitForm();
                     FocusScope.of(context).unfocus();
-                  }, // CHAMADA CORRETA: Usa a função com validação
+                  }, // 
                   child: const Text('Salvar'),
                 ),
               ],

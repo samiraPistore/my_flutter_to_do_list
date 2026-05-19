@@ -30,19 +30,19 @@ class TaskList extends StatelessWidget {
             )
           : LayoutBuilder(
               builder: (context, constraints) {
-                // Se a largura for pequena (telemóvel em pé), usamos ListView
+                // Se a largura for pequena usa ListView
                 if (constraints.maxWidth < 600) {
                   return ListView.builder(
                     itemCount: tasks.length,
-                    // Dentro do seu ListView.builder ou GridView.builder no task_list.dart:
+        
                     itemBuilder: (context, index) {
                       final task = tasks[index];
     
                       return TaskTile(
                         task: task,
-                        // Definindo a função de deletar aqui:
+                        // função de deletar 
                         onDelete: () => provider.deleteTask(task.id),
-                        // Definindo a função de toggle aqui:
+                        //  função de toggle
                         onToggle: () => provider.isDone(task.id),
                         onEdit: (newTitle, newDescription) => provider.updateTask(task.id, newTitle, newDescription),
                       );
@@ -54,22 +54,22 @@ class TaskList extends StatelessWidget {
                     padding: const EdgeInsets.all(10),
                     gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                       maxCrossAxisExtent:
-                          400, // Cada "card" terá no máximo 400px de largura
+                          400,
                       mainAxisSpacing: 10, // Espaço vertical entre cards
                       crossAxisSpacing: 10, // Espaço horizontal entre cards
                       childAspectRatio:
-                          2.5, // Ajusta a proporção (altura vs largura) do card
+                          2.5, // Ajusta a proporção
                     ),
                     itemCount: tasks.length,
-                    // Dentro do seu ListView.builder ou GridView.builder no task_list.dart:
+                  
                     itemBuilder: (context, index) {
                       final task = tasks[index];
     
                       return TaskTile(
                         task: task,
-                        // Definindo a função de deletar aqui:
+                      
                         onDelete: () => provider.deleteTask(task.id),
-                        // Definindo a função de toggle aqui:
+                   
                         onToggle: () => provider.isDone(task.id),
                         onEdit: (newTitle, newDescription) => provider.updateTask(task.id, newTitle, newDescription),
                       );

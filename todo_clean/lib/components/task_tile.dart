@@ -5,7 +5,7 @@ class TaskTile extends StatefulWidget {
   final Task task;
   final VoidCallback onDelete;
   final VoidCallback onToggle;
-  final Function(String, String) onEdit; // Adicione isso
+  final Function(String, String) onEdit; 
 
   const TaskTile({
     super.key,
