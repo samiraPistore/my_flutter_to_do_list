@@ -3,7 +3,7 @@ import 'package:todo_clean/controllers/task_controller.dart';
 import 'package:todo_clean/models/task_models.dart';
 
 void main() {
-  test('A model Task deve iniciar isDone como false por padrao', () {
+  test('Model Task deve iniciar isDone como false por padrao', () {
     final task = Task(id: 123, title: 'Teste', description: 'Desc');
     expect(task.isDone, false);
   });

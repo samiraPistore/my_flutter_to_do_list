@@ -37,13 +37,14 @@ class TaskList extends StatelessWidget {
                     // Dentro do seu ListView.builder ou GridView.builder no task_list.dart:
                     itemBuilder: (context, index) {
                       final task = tasks[index];
-
+    
                       return TaskTile(
                         task: task,
                         // Definindo a função de deletar aqui:
                         onDelete: () => provider.deleteTask(task.id),
                         // Definindo a função de toggle aqui:
                         onToggle: () => provider.isDone(task.id),
+                        onEdit: (newTitle, newDescription) => provider.updateTask(task.id, newTitle, newDescription),
                       );
                     },
                   );
@@ -63,13 +64,14 @@ class TaskList extends StatelessWidget {
                     // Dentro do seu ListView.builder ou GridView.builder no task_list.dart:
                     itemBuilder: (context, index) {
                       final task = tasks[index];
-
+    
                       return TaskTile(
                         task: task,
                         // Definindo a função de deletar aqui:
                         onDelete: () => provider.deleteTask(task.id),
                         // Definindo a função de toggle aqui:
                         onToggle: () => provider.isDone(task.id),
+                        onEdit: (newTitle, newDescription) => provider.updateTask(task.id, newTitle, newDescription),
                       );
                     },
                   );

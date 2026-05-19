@@ -1,5 +1,4 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'dart:convert';
 
 class Task {
   final int id;
@@ -24,16 +23,12 @@ class Task {
     };
   }
 
-  factory Task.fromMap(Map<String, dynamic> map) {
+  factory Task.fromJson(Map<String, dynamic> json) {
     return Task(
-      id: map['id'] as int,
-      title: map['title'] as String,
-      description: map['description'] as String,
-      isDone: map['isDone'] as bool,
+      id: json['id'] as int,
+      title: json['title'] as String,
+      description: json['description'] as String,
+      isDone: json['isDone'] as bool,
     );
   }
-
-  String toJson() => json.encode(toMap());
-
-  factory Task.fromJson(String source) => Task.fromMap(json.decode(source) as Map<String, dynamic>);
 }

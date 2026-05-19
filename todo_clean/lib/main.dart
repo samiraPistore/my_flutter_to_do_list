@@ -18,16 +18,21 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        // No main.dart, defina as cores no tema
-        scaffoldBackgroundColor: const Color(0xFFB5C6E7),
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF13339B), primary:  const Color(0xFF13339B) ),
+    return GestureDetector(
+      onTap: (){
+        FocusScope.of(context).requestFocus(FocusNode());
+      },
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Flutter Demo',
+        theme: ThemeData(
+          // No main.dart, defina as cores no tema
+          scaffoldBackgroundColor: const Color(0xFFB5C6E7),
+          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF13339B), primary:  const Color(0xFF13339B) ),
+        ),
+      
+        home: const HomePage(),
       ),
-
-      home: const HomePage(),
     );
   }
 }

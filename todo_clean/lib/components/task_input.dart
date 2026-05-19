@@ -3,60 +3,88 @@ import 'package:provider/provider.dart';
 import 'package:todo_clean/controllers/task_controller.dart';
 
 class TaskForm extends StatefulWidget {
+  const TaskForm({
+    super.key,
+  }); // Removi o onSubbited pois o Provider cuida disso
+
   @override
   State<TaskForm> createState() => _TaskFormState();
 }
 
 class _TaskFormState extends State<TaskForm> {
-  //controllers para os campos de textos
-  final nameController = TextEditingController();
+  final titleController = TextEditingController();
   final descripController = TextEditingController();
-  
+
+  void _submitForm() {
+    final title = titleController.text;
+    final description = descripController.text;
+
+    // 1. Validação
+    if (title.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Por favor, preencha o título'),
+          backgroundColor: Color.fromARGB(255, 77, 89, 122),
+        ),
+      );
+      return;
+    }
+
+    // 2. Chama o Provider (Lógica centralizada)
+    context.read<TaskProvider>().addTask(title, description);
+
+    // 3. Feedback visual
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Tarefa adicionada com sucesso!'), backgroundColor: Color.fromARGB(255, 77, 89, 122),),
+    );
+
+    // 4. Limpeza
+    titleController.clear();
+    descripController.clear();
+    FocusScope.of(context).unfocus();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
       color: Colors.white,
-      margin: EdgeInsets.all(10),
+      margin: const EdgeInsets.all(10),
       elevation: 5,
       child: Padding(
         padding: const EdgeInsets.all(20.0),
         child: Column(
           children: [
             TextField(
-              key: const Key('campo_adicionar_tarefa'),
-              controller: nameController,
-              decoration: InputDecoration(labelText: 'Task name'),
+              controller: titleController,
+              textInputAction: TextInputAction.next,
+              decoration: const InputDecoration(labelText: 'Task name'),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             TextField(
               controller: descripController,
-              decoration: InputDecoration(labelText: 'Task description'),
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) =>
+                  _submitForm(), // Salva ao apertar "Concluir" no teclado
+              decoration: const InputDecoration(labelText: 'Task description'),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor:Theme.of(context).primaryColor, // Cor de fundo
-                    foregroundColor: Colors.white, // Cor do texto e ícone
-                    shadowColor: const Color.fromARGB(255, 101, 64, 251,), // Cor da sombra
-                    elevation: 5, // Elevação
+                    backgroundColor: Theme.of(context).primaryColor,
+                    foregroundColor: Colors.white,
+                    elevation: 5,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                        10,
-                      ), // Bordas arredondadas
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
                   onPressed: () {
-                    context.read<TaskProvider>().addTask(
-                      nameController.text,
-                      descripController.text,
-                    );
-                    nameController.clear();
-                    descripController.clear();
-                  },
-                  child: Text('Salvar'),
+                    _submitForm();
+                    FocusScope.of(context).unfocus();
+                  }, // CHAMADA CORRETA: Usa a função com validação
+                  child: const Text('Salvar'),
                 ),
               ],
             ),
