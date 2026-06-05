@@ -6,7 +6,7 @@ import 'package:todo_clean/models/task_models.dart';
 class TaskService {
   static const String baseUrl = 'http://10.0.2.2:3020';
 
-  // Tornei static para facilitar o acesso
+  //static para facilitar o acesso
   static Future<List<Task>> getTasks() async {
     final response = await http.get(Uri.parse('$baseUrl/tasks'));
 
