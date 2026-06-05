@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import { randomUUID } from "crypto"; // Corrigido o nome
+import { randomUUID } from "crypto";
 import fs from "fs";
 
 const app = express();
@@ -25,11 +25,11 @@ app.get("/tasks", (req, res) => {
   res.json(data.tasks);
 });
 
-// ROTA POST - ADICIONAR (Corrigida de /users para /tasks)
+// ROTA POST - ADICIONAR
 app.post("/tasks", (req, res) => {
   const data = readData();
   const novaTask = {
-    id: Date.now(), // Usando timestamp para ser um ID numérico (int) como o Flutter espera
+    id: Date.now(), // Usando timestamp para ser um ID numérico (int) 
     title: req.body.title,
     description: req.body.description,
     isDone: false,
